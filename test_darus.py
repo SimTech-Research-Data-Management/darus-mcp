@@ -372,13 +372,18 @@ def test_install_writes_and_merges_on_disk():
 
 
 if __name__ == "__main__":
-    test_serves_tools_over_mcp()
-    test_run_without_token_fails_loud()
+    # These import main.py, which connects to the live DaRUS server: local only.
+    # GitHub Actions sets CI=true, so CI runs just the offline checks below.
+    if not os.environ.get("CI"):
+        test_serves_tools_over_mcp()
+        test_run_without_token_fails_loud()
+        test_mcp_tools_allowlist()
+        test_no_tool_takes_base_url()
+        test_review_tool_arguments()
+        test_base_url_cannot_redirect_a_call()
+    else:
+        print("[skip] 6 tests that need DaRUS (CI is set); run locally before committing")
     test_dataverse_url_keeps_path_prefix()
-    test_mcp_tools_allowlist()
-    test_no_tool_takes_base_url()
-    test_review_tool_arguments()
-    test_base_url_cannot_redirect_a_call()
     test_mcpb_manifest_matches_project()
     test_install_entry_shape()
     test_install_merge_preserves_other_servers()

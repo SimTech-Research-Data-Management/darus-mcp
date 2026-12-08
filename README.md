@@ -1,5 +1,7 @@
 # DaRUS MCP
 
+[![Download .mcpb](https://img.shields.io/github/v/release/SimTech-Research-Data-Management/darus-mcp?label=download%20.mcpb)](https://github.com/SimTech-Research-Data-Management/darus-mcp/releases/latest/download/darus-mcp.mcpb)
+
 Connects Claude to [DaRUS](https://darus.uni-stuttgart.de), the University of Stuttgart's
 research data repository. Claude can then search and review datasets for you. It is read-only: it never creates,
 edits or publishes anything in DaRUS.
@@ -126,7 +128,7 @@ The cost: `Search_DataCite` finds datasets on other Dataverse installations and 
 - `manifest.json`, `.mcpbignore`, `icon.png` - Claude Desktop bundle (`.mcpb`). Keep `version` in sync with `pyproject.toml`.
 - `install_claude.py` - cross-platform Claude Desktop installer (writes the launch entry + token)
 - `install-claude.sh` - thin shell wrapper around the installer
-- `test_darus.py` - runnable checks (`uv run python test_darus.py`)
+- `test_darus.py` - runnable checks (`uv run python test_darus.py`); with `CI` set (as on GitHub Actions) it skips the 6 that need a live DaRUS
 - `docs/` - spec and implementation plan for the create-dataset workflow
 - `.claude-plugin/marketplace.json` - marketplace catalog so others can install the plugin
 - `plugins/darus-review/` - the shareable plugin: review skill + criteria + MCP wiring

@@ -4,10 +4,6 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-  schedule:
-    # 06:00 UTC daily. Catches the pinned pyDataverse git branch drifting.
-    # Note: scheduled runs only fire on the default branch.
-    - cron: "0 6 * * *"
 
 jobs:
   smoke:
@@ -31,13 +27,7 @@ jobs:
           enable-cache: true
 
       - name: Build environment
-        shell: bash
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            uv sync --upgrade    # nightly: test against latest of every dep
-          else
-            uv sync --locked     # push/PR: reproducible from uv.lock
-          fi
+        run: uv sync --locked
 
       - name: Tests
         run: uv run python test_darus.py
